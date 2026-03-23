@@ -30,6 +30,34 @@ public class tryBST {
             }
             return node;
         }
+        public void delete(int key) {
+            root = deleteRecursive(root, key);
+        }
+
+        private Node deleteRecursive(Node root, int key) {
+            if (root == null) return null;
+
+            if (key < root.data) root.left = deleteRecursive(root.left, key);
+            else if (key > root.data) root.right = deleteRecursive(root.right, key);
+            else {
+            
+                if (root.left == null) return root.right;
+                else if (root.right == null) return root.left;
+
+                root.data = minValue(root.right);
+                root.right = deleteRecursive(root.right, root.data);
+            }
+            return root;
+        }
+
+        private int minValue(Node root) {
+            int minv = root.data;
+            while (root.left != null) {
+                minv = root.left.data;
+                root = root.left;
+            }
+            return minv;
+        }
 
         public boolean isBST() {
             return checkBST(root, Integer.MIN_VALUE, Integer.MAX_VALUE);
@@ -73,7 +101,7 @@ public class tryBST {
 
     public static void main(String[] args) {
         BST tree = new BST();
-        int n = 4; // Example: 2^4 - 1 = 15 elements
+        int n = 4; 
         int limit = (int) Math.pow(2, n) - 1;
 
         System.out.println("Building balanced BST with elements 1 to " + limit + "...");
