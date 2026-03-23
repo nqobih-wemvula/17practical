@@ -7,7 +7,7 @@ public class tryBST {
             this.data = data;
             this.left = this.right = null;
         }
-    }
+}
     static class BST {
         private Node root;
 
